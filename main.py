@@ -1,9 +1,13 @@
-import os
-p='/input/';f=os.listdir(p)[0]
-i=iter(open(p+f).read().split());n=next
-o=''
-for _ in[0]*int(n(i)):
- r,c=int(n(i)),int(n(i));h='#'*-~c;g=h+'#'.join(n(i)for _ in[0]*r)+h;s,e=map(g.find,'SE');q=v={s};a=0
- while q and e not in q:q={p+d for p in q for d in(1,-1,-~c,~c)if g[p+d]!='#'}-v;v|=q;a+=1
- o+=f'{a*bool(q)or-1}\n'
-open('/output/'+f[:-2]+'out','w').write(o)
+import os,glob
+f=glob.glob('/input/*.in')[0];i=os.path.basename(f)[:-3]
+d=open(f).read().split();p=1;o=[]
+for _ in range(int(d[0])):
+ r,c=map(int,d[p:p+2]);p+=2;g='#'.join(d[p:p+r]);p+=r;w=c+1
+ q=[g.find('S')];v=set(q);a=-1
+ for k in range(len(g)+1):
+  if g.find('E') in q:a=k;break
+  q=list({n for y in q for n in(y+1,y-1,y+w,y-w)if 0<=n<len(g)and n not in v and g[n]!='#'})
+  v|=set(q)
+  if not q:break
+ o+=str(a),
+os.makedirs('/output',exist_ok=1);open(f'/output/{i}.out','w').write('\n'.join(o)+'\n')
